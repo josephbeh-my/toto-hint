@@ -15,7 +15,7 @@ jobs:
           identify 108086_0_2fyz.webp
           cp 108086_0_2fyz.webp og.webp
           convert 108086_0_2fyz.webp -resize 1200x630^ -gravity center -extent 1200x630 og.png
-          convert og.png -gravity center -crop 630x630+0+0 +repage -resize 512x512 favicon.png
+          convert 108086_0_2fyz.webp -crop 150x150+95+35 +repage -resize 512x512 favicon.png
           convert favicon.png -define icon:auto-resize=64,48,32,16 favicon.ico
           identify og.png favicon.png favicon.ico
           ls -l og.png og.webp favicon.png favicon.ico
@@ -24,5 +24,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add og.png og.webp favicon.png favicon.ico
-          git diff --cached --quiet || git commit -m "Use exact supplied OG image and favicon crop"
+          git diff --cached --quiet || git commit -m "Crop favicon from supplied logo mark"
           git push
