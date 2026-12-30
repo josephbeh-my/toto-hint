@@ -44,7 +44,7 @@ jobs:
           s=s.replace('r.numbers.map','(r.numbers||[]).map')
           s=s.replace('picked.numbers.slice()','(picked.numbers||[]).slice()')
           s=s.replace('localStorage.setItem("totoHintHistory",JSON.stringify(hist.slice(0,50)));','try{localStorage.setItem("totoHintHistory",JSON.stringify(hist.slice(0,50)))}catch(e){try{localStorage.setItem("totoHintHistory",JSON.stringify(hist.slice(0,10)))}catch(e2){}}')
-          s=s.replace('function ballsHTML','function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}function ballsHTML',1) if 'function esc' not in s else s;open('index.html','w').write(s); print('done')
+          s=s.replace('function ballsHTML','function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}function ballsHTML',1) if 'function esc' not in s else s;open('index.html','w').write(s);print('written');open('index.html','w').write(s); print('done')
           PY
           ls -l favicon* apple-touch-icon.png android-chrome*
       - name: Runtime test jsdom
