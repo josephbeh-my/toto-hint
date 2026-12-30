@@ -1,0 +1,33 @@
+name: Fix index
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/fix-index.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix ballsHTML orphan and check syntax
+        run: |
+          python3 - <<'PY'
+          import re
+          s=open('index.html').read()
+          orig=s
+          s,n=re.subn(r";if\(r\.special\)h\+=.<span class=.plus.>.*?</span>.;return h\+.</div>.\}",'',s)
+          print('replacements',n)
+          open('index.html','w').write(s)
+          m=re.search(r'<script>(.*)</script>',s,re.S)
+          open('/tmp/app.js','w').write(m.group(1))
+          PY
+          node --check /tmp/app.js
+          echo SYNTAX_OK
+      - name: Commit fix
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add index.html
+          git diff --cached --quiet || git commit -m 'Fix ballsHTML orphan syntax'
+          git push
