@@ -21,63 +21,52 @@
 <meta name="twitter:description" content="Record your numbers">
 <meta name="twitter:image" content="https://josephbeh-my.github.io/toto-hint/og.png">
 <style>
-*{box-sizing:border-box}html,body{margin:0;padding:0;height:100%}body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,Roboto,Arial,sans-serif;background:#2b0a0e;color:#231f20;overflow:hidden}
-.app{max-width:480px;width:100%;margin:0 auto;height:100dvh;background:#fff8f8;display:flex;flex-direction:column;position:relative;box-shadow:0 0 40px rgba(0,0,0,.45)}
-header{flex:0 0 auto;background:linear-gradient(180deg,#d90429,#a3001b);color:#fff;text-align:center;padding:10px 16px 12px;border-radius:0 0 24px 24px}
-.mode-toggle{display:flex;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.85);border-radius:999px;padding:3px;max-width:300px;margin:0 auto 8px}
-.mode-toggle label{flex:1;border-radius:999px;padding:7px 0;font-weight:800;cursor:pointer;font-size:17px}.mode-toggle input{display:none}.mode-toggle label:has(input:checked){background:#fff;color:#c4001f}
-header .kicker{font-size:14px;letter-spacing:.35em;opacity:.95}header h1{margin:2px 0;font-size:26px}header p{margin:0;opacity:.92;font-size:13px}
-main{flex:1 1 auto;min-height:0;padding:12px 16px 86px;overflow-y:auto}.screen{display:none;height:100%}.screen.active{display:block}#screen-capture.active{display:flex;flex-direction:column}
-.frame{position:relative;flex:1 1 auto;min-height:200px;width:100%;background:#1a1a1a;border-radius:22px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;text-align:center;cursor:crosshair;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box}html,body{margin:0;padding:0;height:100%;overflow:hidden}body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,Roboto,Arial,sans-serif;background:#2b0a0e;color:#231f20}
+.app{max-width:480px;width:100%;margin:0 auto;height:100dvh;background:#fff8f8;display:flex;flex-direction:column;position:relative;overflow:hidden;box-shadow:0 0 40px rgba(0,0,0,.45)}
+header{flex:0 0 auto;background:linear-gradient(180deg,#d90429,#a3001b);color:#fff;text-align:center;padding:8px 16px 10px;border-radius:0 0 22px 22px}
+.mode-toggle{display:flex;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.85);border-radius:999px;padding:3px;max-width:300px;margin:0 auto 6px}
+.mode-toggle label{flex:1;border-radius:999px;padding:6px 0;font-weight:800;cursor:pointer;font-size:16px}.mode-toggle input{display:none}.mode-toggle label:has(input:checked){background:#fff;color:#c4001f}
+header .kicker{font-size:13px;letter-spacing:.35em;opacity:.95}header h1{margin:1px 0;font-size:24px}header p{margin:0;opacity:.92;font-size:12px}
+main{flex:1 1 auto;min-height:0;padding:10px 14px 62px;overflow-y:auto;overflow-x:hidden}.screen{display:none;height:100%}.screen.active{display:block}#screen-capture.active{display:flex;flex-direction:column}
+.frame{position:relative;flex:1 1 auto;min-height:180px;width:100%;background:#1a1a1a;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;text-align:center;cursor:crosshair;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .frame video,.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;pointer-events:none;transition:transform .35s ease}
-.corner{position:absolute;width:42px;height:42px;border:5px solid #fff;z-index:2;pointer-events:none}.c1{top:16px;left:16px;border-right:0;border-bottom:0;border-radius:14px 0 0 0}.c2{top:16px;right:16px;border-left:0;border-bottom:0;border-radius:0 14px 0 0}.c3{bottom:16px;left:16px;border-right:0;border-top:0;border-radius:0 0 0 14px}.c4{bottom:16px;right:16px;border-left:0;border-top:0;border-radius:0 0 14px 0}
-.placeholder{padding:30px;pointer-events:none}.placeholder .icon{font-size:64px}.placeholder p{opacity:.9;line-height:1.6}
-.focus-ring{position:absolute;width:84px;height:84px;border:3px solid #ffd400;border-radius:50%;box-shadow:0 0 0 2px rgba(0,0,0,.35),inset 0 0 0 2px rgba(0,0,0,.2);transform:translate(-50%,-50%) scale(1.35);opacity:0;pointer-events:none;z-index:5}
+.corner{position:absolute;width:36px;height:36px;border:4px solid #fff;z-index:2;pointer-events:none}.c1{top:12px;left:12px;border-right:0;border-bottom:0;border-radius:12px 0 0 0}.c2{top:12px;right:12px;border-left:0;border-bottom:0;border-radius:0 12px 0 0}.c3{bottom:12px;left:12px;border-right:0;border-top:0;border-radius:0 0 0 12px}.c4{bottom:12px;right:12px;border-left:0;border-top:0;border-radius:0 0 12px 0}
+.placeholder{padding:24px;pointer-events:none}.placeholder .icon{font-size:54px}.placeholder p{opacity:.9;line-height:1.5}
+.focus-ring{position:absolute;width:80px;height:80px;border:3px solid #ffd400;border-radius:50%;box-shadow:0 0 0 2px rgba(0,0,0,.35);transform:translate(-50%,-50%) scale(1.35);opacity:0;pointer-events:none;z-index:5}
 .focus-ring::before,.focus-ring::after{content:"";position:absolute;background:#ffd400;left:50%;top:50%}.focus-ring::before{width:14px;height:2px;transform:translate(-50%,-50%)}.focus-ring::after{width:2px;height:14px;transform:translate(-50%,-50%)}
-.focus-ring.show{animation:focusPulse .9s ease-out forwards}
-@keyframes focusPulse{0%{opacity:1;transform:translate(-50%,-50%) scale(1.45)}45%{opacity:1;transform:translate(-50%,-50%) scale(.92)}70%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
-.focus-status{position:absolute;top:14px;left:50%;transform:translateX(-50%) translateY(-6px);background:rgba(0,0,0,.62);color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:7px 16px;font-size:15px;font-weight:800;letter-spacing:.12em;opacity:0;pointer-events:none;z-index:6;transition:opacity .25s,transform .25s;white-space:nowrap}
-.focus-status.show{opacity:1;transform:translateX(-50%) translateY(0)}.focus-status .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ffd400;margin-right:8px;animation:blink .55s infinite alternate}
-@keyframes blink{from{opacity:.35}to{opacity:1}}
-.zoom-controls{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:4px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:4px;z-index:7}
-.zoom-controls button{border:0;background:transparent;color:#fff;font:inherit;font-weight:800;font-size:15px;min-width:52px;padding:8px 10px;border-radius:999px;cursor:pointer}.zoom-controls button.active{background:#fff;color:#c4001f}.zoom-controls button:active{transform:scale(.96)}
-label.field{display:block;font-weight:800;margin:12px 0 6px}textarea{width:100%;min-height:54px;border:2px solid #f0b7be;border-radius:16px;padding:11px;font:inherit;background:#fff;resize:none}
-.shutter-wrap{text-align:center;margin:10px 0 2px}.shutter{width:72px;height:72px;border-radius:50%;border:6px solid #d90429;background:#fff;cursor:pointer;box-shadow:0 6px 20px rgba(217,4,41,.35);position:relative}.shutter::after{content:"";position:absolute;inset:6px;border-radius:50%;background:#d90429}.shutter:active{transform:scale(.96)}
-.shutter-label{font-weight:800;color:#b3001b;margin-top:6px}.hint{color:#7a5b60;text-align:center;font-size:13px;line-height:1.5;margin:6px 0}
-.btn{display:block;width:100%;border:0;border-radius:999px;padding:15px;font:inherit;font-weight:800;background:#d90429;color:#fff;cursor:pointer;margin:12px 0}.btn.secondary{background:#fff;color:#c4001f;border:2px solid #d90429}
-h2.title{text-align:center;font-size:28px;margin:8px 0 4px}.balls{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;align-items:center;margin:24px 0}
-.ball{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ff6b7a,#d90429 62%,#8d000f);color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:900;box-shadow:0 5px 12px rgba(141,0,15,.35)}
-.ball.special{background:#fff;color:#d90429;border:3px solid #d90429}.plus{font-size:26px;font-weight:900;color:#d90429}
-.card{background:#fff;border:1px solid #f3ccd1;border-radius:18px;padding:16px;margin:14px 0}.card h3{margin:0 0 10px}.matched{list-style:none;margin:0;padding:0}.matched li{display:flex;justify-content:space-between;padding:9px 2px;border-top:1px solid #f7e1e4;font-size:17px}.matched b{color:#c4001f}
-.history-item{border-top:1px solid #f3d7db;padding:12px 0;display:flex;gap:12px;align-items:flex-start}.history-item .balls{justify-content:flex-start;margin:8px 0}.history-item .ball{width:36px;height:36px;font-size:15px}.history-item .plus{font-size:20px}.thumb{width:75px;height:75px;object-fit:cover;border-radius:14px;flex:0 0 75px;border:2px solid #f0b7be;background:#eee}.thumb-empty{display:flex;align-items:center;justify-content:center;font-size:30px}.history-body{flex:1;min-width:0}.small{font-size:13px;color:#7a5b60}.result-thumb{display:block;width:150px;height:150px;object-fit:cover;border-radius:18px;margin:14px auto;border:3px solid #f0b7be}
-footer{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1px solid #f0ccd1;display:flex;padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:10}
-footer button{flex:1;background:none;border:0;font:inherit;cursor:pointer;color:#7a5b60;padding:6px 0;border-radius:14px}footer button .nav-icon{display:block;font-size:25px;line-height:1.15}footer button span{font-size:14px;font-weight:700}footer button.active{color:#d90429}
+.focus-ring.show{animation:focusPulse .9s ease-out forwards}@keyframes focusPulse{0%{opacity:1;transform:translate(-50%,-50%) scale(1.45)}45%{opacity:1;transform:translate(-50%,-50%) scale(.92)}70%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+.focus-status{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.62);color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:800;letter-spacing:.1em;opacity:0;pointer-events:none;z-index:6;transition:opacity .25s;white-space:nowrap}
+.focus-status.show{opacity:1}.focus-status .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ffd400;margin-right:7px;animation:blink .55s infinite alternate}@keyframes blink{from{opacity:.35}to{opacity:1}}
+.zoom-controls{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:3px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:3px;z-index:7}
+.zoom-controls button{border:0;background:transparent;color:#fff;font:inherit;font-weight:800;font-size:14px;min-width:48px;padding:6px 9px;border-radius:999px;cursor:pointer}.zoom-controls button.active{background:#fff;color:#c4001f}
+label.field{display:block;font-weight:800;margin:10px 0 5px;font-size:15px}textarea{width:100%;min-height:48px;border:2px solid #f0b7be;border-radius:14px;padding:10px;font:inherit;background:#fff;resize:none}
+.shutter-wrap{text-align:center;margin:8px 0 0}.shutter{width:64px;height:64px;border-radius:50%;border:5px solid #d90429;background:#fff;cursor:pointer;box-shadow:0 5px 16px rgba(217,4,41,.35);position:relative}.shutter::after{content:"";position:absolute;inset:5px;border-radius:50%;background:#d90429}.shutter:active{transform:scale(.96)}
+.shutter-label{font-weight:800;color:#b3001b;margin-top:4px;font-size:14px}.hint{color:#7a5b60;text-align:center;font-size:12px;line-height:1.45;margin:5px 0}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:13px;font:inherit;font-weight:800;background:#d90429;color:#fff;cursor:pointer;margin:10px 0}.btn.secondary{background:#fff;color:#c4001f;border:2px solid #d90429}
+h2.title{text-align:center;font-size:26px;margin:6px 0 4px}.balls{display:flex;flex-wrap:nowrap;gap:6px;justify-content:center;align-items:center;margin:18px 0;width:100%;overflow:hidden}
+.ball{flex:0 1 48px;width:48px;height:48px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ff6b7a,#d90429 62%,#8d000f);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;box-shadow:0 4px 10px rgba(141,0,15,.35)}
+.ball.special{background:#fff;color:#d90429;border:3px solid #d90429}.plus{flex:0 0 auto;font-size:22px;font-weight:900;color:#d90429}
+.card{background:#fff;border:1px solid #f3ccd1;border-radius:16px;padding:14px;margin:12px 0}.card h3{margin:0 0 8px}.matched{list-style:none;margin:0;padding:0}.matched li{display:flex;justify-content:space-between;padding:8px 2px;border-top:1px solid #f7e1e4}.matched b{color:#c4001f}
+.history-item{border-top:1px solid #f3d7db;padding:10px 0;display:flex;gap:10px;align-items:flex-start}.history-item .balls{justify-content:flex-start;margin:6px 0;gap:4px}.history-item .ball{flex-basis:32px;width:32px;height:32px;font-size:14px}.history-item .plus{font-size:17px}.thumb{width:68px;height:68px;object-fit:cover;border-radius:12px;flex:0 0 68px;border:2px solid #f0b7be;background:#eee}.thumb-empty{display:flex;align-items:center;justify-content:center;font-size:26px}.history-body{flex:1;min-width:0}.small{font-size:12px;color:#7a5b60}.result-thumb{display:block;width:150px;height:150px;object-fit:cover;border-radius:16px;margin:12px auto;border:3px solid #f0b7be}
+.delete-one{flex:0 0 auto;border:1px solid #f0b7be;background:#fff;color:#c4001f;border-radius:999px;padding:6px 10px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}.delete-one:active{background:#ffe9ec}
+footer{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;height:52px;background:#fff;border-top:1px solid #f0ccd1;display:flex;padding:3px 8px calc(3px + env(safe-area-inset-bottom));z-index:10}
+footer button{flex:1;min-width:0;background:none;border:0;font:inherit;cursor:pointer;color:#7a5b60;padding:2px 0;border-radius:10px;line-height:1.1}footer button .nav-icon{display:block;font-size:18px;line-height:1.1}footer button span{font-size:11px;font-weight:700}footer button.active{color:#d90429}
+@media(hover:hover){footer button:hover,.zoom-controls button:hover{background:rgba(217,4,41,.08)}footer button.active:hover{background:rgba(217,4,41,.1)}}
 </style>
 </head>
 <body>
 <div class="app">
 <header>
-<div class="mode-toggle" role="radiogroup" aria-label="Mode">
-<label><input type="radio" name="mode" value="6D" checked>6D</label>
-<label><input type="radio" name="mode" value="1+6D">1+6D</label>
-</div>
-<div class="kicker">梦境拍摄</div>
-<h1>TOTO Hint 图解选字</h1>
-<p>Record your numbers · 记录你的号码</p>
+<div class="mode-toggle" role="radiogroup" aria-label="Mode"><label><input type="radio" name="mode" value="6D" checked>6D</label><label><input type="radio" name="mode" value="1+6D">1+6D</label></div>
+<div class="kicker">梦境拍摄</div><h1>TOTO Hint 图解选字</h1><p>Record your numbers · 记录你的号码</p>
 </header>
 <main>
 <section id="screen-capture" class="screen active">
 <div class="frame" id="frame" aria-label="相机画面，点按对焦">
-<video id="cam" autoplay playsinline muted></video>
-<img id="preview" alt="拍摄预览">
+<video id="cam" autoplay playsinline muted></video><img id="preview" alt="拍摄预览">
 <div class="placeholder" id="placeholder"><div class="icon">📷</div><p>把梦境画面放进框内<br>拍摄或从相册选择照片</p></div>
-<div class="focus-status" id="focusStatus"><span class="dot"></span><span id="focusStatusText">自动对焦中</span></div>
-<div class="focus-ring" id="focusRing"></div>
-<div class="zoom-controls" id="zoomControls" aria-label="相机变焦">
-<button type="button" data-zoom="0.6">0.6×</button>
-<button type="button" data-zoom="1" class="active">1×</button>
-<button type="button" data-zoom="2">2×</button>
-</div>
+<div class="focus-status" id="focusStatus"><span class="dot"></span><span id="focusStatusText">自动对焦中</span></div><div class="focus-ring" id="focusRing"></div>
+<div class="zoom-controls" id="zoomControls" aria-label="相机变焦"><button type="button" data-zoom="0.6">0.6×</button><button type="button" data-zoom="1" class="active">1×</button><button type="button" data-zoom="2">2×</button></div>
 <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
 </div>
 <label class="field" for="dream">梦境 / 符号 / 关键字</label>
@@ -88,44 +77,28 @@ footer button{flex:1;background:none;border:0;font:inherit;cursor:pointer;color:
 <input id="cameraPhoto" type="file" accept="image/*" capture="environment" hidden>
 <canvas id="canvas" hidden></canvas>
 </section>
-<section id="screen-result" class="screen">
-<h2 class="title">号码结果</h2>
-<p class="hint" id="result-meta"></p>
-<div id="result-thumb"></div>
-<div id="result-balls"></div>
-<div class="card"><h3>配对符号 Matched symbols</h3><ul class="matched" id="matched-list"></ul></div>
-<button class="btn" id="again">再拍一张</button>
-<button class="btn secondary" id="to-history">查看历史记录</button>
-</section>
-<section id="screen-history" class="screen">
-<h2 class="title">历史记录</h2>
-<p class="hint">照片以 150×150 JPEG 缩略图保存在此浏览器 localStorage。</p>
-<div id="history"></div>
-<button class="btn secondary" id="clear">清除历史记录</button>
-</section>
+<section id="screen-result" class="screen"><h2 class="title">号码结果</h2><p class="hint" id="result-meta"></p><div id="result-thumb"></div><div id="result-balls"></div><div class="card"><h3>配对符号 Matched symbols</h3><ul class="matched" id="matched-list"></ul></div><button class="btn" id="again">再拍一张</button><button class="btn secondary" id="to-history">查看历史记录</button></section>
+<section id="screen-history" class="screen"><h2 class="title">历史记录</h2><p class="hint">照片以 150×150 JPEG 缩略图保存在此浏览器 localStorage。</p><div id="history"></div><button class="btn secondary" id="clear">清除全部历史记录</button></section>
 </main>
-<footer>
-<button id="nav-album"><span class="nav-icon">🖼️</span><span>相册</span></button>
-<button id="nav-capture" class="active"><span class="nav-icon">📷</span><span>拍摄</span></button>
-<button id="nav-history"><span class="nav-icon">🕘</span><span>历史记录</span></button>
-</footer>
+<footer><button id="nav-album"><span class="nav-icon">🖼️</span><span>相册</span></button><button id="nav-capture" class="active"><span class="nav-icon">📷</span><span>拍摄</span></button><button id="nav-history"><span class="nav-icon">🕘</span><span>历史记录</span></button></footer>
 </div>
 <script>
 const DICT={dragon:8,water:22,money:28,gold:18,wedding:33,baby:6,snake:7,fish:14,bird:11,flower:19,moon:15,sun:1,star:9,fire:3,rain:23,sea:24,river:25,mountain:26,tree:12,house:30,car:31,dog:17,cat:16,horse:21,tiger:5,lion:4,elephant:27,butterfly:13,egg:10,rice:20,book:34,key:35,door:36,bridge:37,boat:38,plane:39,train:40,phone:41,clock:42,ring:43,pearl:44,diamond:45,lucky:49,red:2,white:46,black:47,blue:48,"龙":8,"水":22,"钱":28,"金":18,"结婚":33,"婚":33,"婴儿":6,"蛇":7,"鱼":14,"鸟":11,"花":19,"月":15,"太阳":1,"星":9,"火":3,"雨":23,"海":24,"河":25,"山":26,"树":12,"屋":30,"房":30,"车":31,"狗":17,"猫":16,"马":21,"虎":5,"狮":4,"象":27,"蝴蝶":13,"蛋":10,"饭":20,"书":34,"钥匙":35,"门":36,"桥":37,"船":38,"飞机":39,"火车":40,"电话":41,"钟":42,"戒指":43,"珍珠":44,"钻石":45,"幸运":49,"红":2,"白":46,"黑":47,"蓝":48};
-let photoSeed="",stream=null,currentThumb="",focusTimer=null,currentZoom=1,nativeZoom=false;const $=id=>document.getElementById(id);
+let photoSeed="",stream=null,currentThumb="",focusTimer=null,currentZoom=1,nativeZoom=false,lastFocus={x:.5,y:.5};const $=id=>document.getElementById(id);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function show(name){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$("screen-"+name).classList.add("active");$("nav-capture").classList.toggle("active",name==="capture");$("nav-history").classList.toggle("active",name==="history")}
 function setFocusStatus(text,hold){const el=$("focusStatus");$("focusStatusText").textContent=text;el.classList.add("show");clearTimeout(focusTimer);focusTimer=setTimeout(()=>el.classList.remove("show"),hold||1200)}
 function showFocusRing(x,y){const ring=$("focusRing");ring.style.left=x+"px";ring.style.top=y+"px";ring.classList.remove("show");void ring.offsetWidth;ring.classList.add("show")}
-async function applyFocusConstraints(nx,ny){if(!stream)return false;const track=stream.getVideoTracks()[0];if(!track||!track.applyConstraints)return false;const caps=track.getCapabilities?track.getCapabilities():{};const modes=caps.focusMode||[];const attempts=[];if(modes.includes("single-shot"))attempts.push({advanced:[{focusMode:"single-shot",pointsOfInterest:[{x:nx,y:ny}]}]});if(modes.includes("continuous"))attempts.push({advanced:[{focusMode:"continuous",pointsOfInterest:[{x:nx,y:ny}]}]});attempts.push({advanced:[{pointsOfInterest:[{x:nx,y:ny}]}]});if(modes.includes("continuous"))attempts.push({advanced:[{focusMode:"continuous"}]});for(const c of attempts){try{await track.applyConstraints(c);return true}catch(e){}}return false}
-async function tapToFocus(clientX,clientY){const frame=$("frame"),rect=frame.getBoundingClientRect();const x=Math.min(Math.max(clientX-rect.left,0),rect.width),y=Math.min(Math.max(clientY-rect.top,0),rect.height);showFocusRing(x,y);setFocusStatus("自动对焦中",1400);if(!stream){await openCamera();return}const ok=await applyFocusConstraints(x/rect.width,y/rect.height);setTimeout(()=>setFocusStatus(ok?"已对焦":"自动对焦中",900),650)}
+async function applyFocusConstraints(nx,ny,preferContinuous){if(!stream)return false;const track=stream.getVideoTracks()[0];if(!track||!track.applyConstraints)return false;const caps=track.getCapabilities?track.getCapabilities():{};const modes=caps.focusMode||[];const order=preferContinuous?["continuous","single-shot"]:["single-shot","continuous"];const attempts=[];order.forEach(m=>{if(modes.includes(m))attempts.push({advanced:[{focusMode:m,pointsOfInterest:[{x:nx,y:ny}]}]})});attempts.push({advanced:[{pointsOfInterest:[{x:nx,y:ny}]}]});if(modes.includes("continuous"))attempts.push({advanced:[{focusMode:"continuous"}]});for(const c of attempts){try{await track.applyConstraints(c);return true}catch(e){}}return false}
+async function tapToFocus(clientX,clientY){const frame=$("frame"),rect=frame.getBoundingClientRect();const x=Math.min(Math.max(clientX-rect.left,0),rect.width),y=Math.min(Math.max(clientY-rect.top,0),rect.height);lastFocus={x:x/rect.width,y:y/rect.height};showFocusRing(x,y);setFocusStatus("自动对焦中",1400);if(!stream){await openCamera();return}const ok=await applyFocusConstraints(lastFocus.x,lastFocus.y,false);setTimeout(()=>setFocusStatus(ok?"已对焦":"自动对焦中",900),650)}
 $("frame").addEventListener("pointerdown",e=>{if(e.target.closest(".zoom-controls"))return;tapToFocus(e.clientX,e.clientY)});
 async function setZoom(z){currentZoom=z;document.querySelectorAll(".zoom-controls button").forEach(b=>b.classList.toggle("active",parseFloat(b.dataset.zoom)===z));nativeZoom=false;if(stream){const track=stream.getVideoTracks()[0];const caps=track&&track.getCapabilities?track.getCapabilities():{};if(caps.zoom){const target=Math.min(Math.max(z,caps.zoom.min||z),caps.zoom.max||z);try{await track.applyConstraints({advanced:[{zoom:target}]});nativeZoom=true}catch(e){}}}const scale=nativeZoom?1:z;$("cam").style.transform="scale("+scale+")";$("preview").style.transform="scale("+scale+")";setFocusStatus(z+"× 变焦",900)}
 document.querySelectorAll(".zoom-controls button").forEach(b=>{b.addEventListener("pointerdown",e=>e.stopPropagation());b.addEventListener("click",e=>{e.stopPropagation();setZoom(parseFloat(b.dataset.zoom))})});
-function makeThumb(source,sw,sh){const c=document.createElement("canvas");c.width=150;c.height=150;const side=Math.min(sw,sh),sx=(sw-side)/2,sy=(sh-side)/2;c.getContext("2d").drawImage(source,sx,sy,side,side,0,0,150,150);return c.toDataURL("image/jpeg",0.72)}
+function makeThumb(source,sw,sh){const c=document.createElement("canvas");c.width=150;c.height=150;const ctx=c.getContext("2d");ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";const side=Math.min(sw,sh),sx=(sw-side)/2,sy=(sh-side)/2;ctx.drawImage(source,sx,sy,side,side,0,0,150,150);return c.toDataURL("image/jpeg",0.72)}
 function setPreview(url){const img=$("preview");img.src=url;img.style.display="block";$("cam").style.display="none";$("placeholder").style.display="none"}
 function handleFile(f){if(!f)return;photoSeed=f.name+f.size+f.lastModified;const r=new FileReader();r.onload=()=>{setPreview(r.result);const im=new Image();im.onload=()=>{currentThumb=makeThumb(im,im.naturalWidth,im.naturalHeight)};im.src=r.result};r.readAsDataURL(f);show("capture")}
-async function openCamera(){show("capture");if(stream)return true;if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$("cameraPhoto").click();return false}try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false});const v=$("cam");v.srcObject=stream;v.style.display="block";$("preview").style.display="none";$("placeholder").style.display="none";$("capture-hint").textContent="相机已开启，点按画面对焦，底部变焦，再点快门拍摄。";const rect=$("frame").getBoundingClientRect();showFocusRing(rect.width/2,rect.height/2);setFocusStatus("自动对焦中",1400);applyFocusConstraints(0.5,0.5);setZoom(currentZoom);return true}catch(e){$("cameraPhoto").click();return false}}
-function capturePhoto(){if(!stream)return false;const v=$("cam"),c=$("canvas");const vw=v.videoWidth||640,vh=v.videoHeight||640;const z=nativeZoom?1:Math.max(currentZoom,1);const sw=vw/z,sh=vh/z,sx=(vw-sw)/2,sy=(vh-sh)/2;c.width=Math.round(sw);c.height=Math.round(sh);c.getContext("2d").drawImage(v,sx,sy,sw,sh,0,0,c.width,c.height);currentThumb=makeThumb(c,c.width,c.height);photoSeed=currentThumb.slice(0,2000);setPreview(c.toDataURL("image/jpeg",0.85));stream.getTracks().forEach(t=>t.stop());stream=null;return true}
+async function openCamera(){show("capture");if(stream)return true;if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$("cameraPhoto").click();return false}const constraints={video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080},aspectRatio:{ideal:16/9}},audio:false};try{stream=await navigator.mediaDevices.getUserMedia(constraints)}catch(e){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false})}catch(e2){$("cameraPhoto").click();return false}}const v=$("cam");v.srcObject=stream;v.style.display="block";$("preview").style.display="none";$("placeholder").style.display="none";$("capture-hint").textContent="主相机已开启，点按画面对焦，底部变焦，再点快门拍摄。";const rect=$("frame").getBoundingClientRect();showFocusRing(rect.width/2,rect.height/2);setFocusStatus("自动对焦中",1600);await applyFocusConstraints(.5,.5,true);setZoom(currentZoom);return true}
+async function capturePhoto(){if(!stream)return false;setFocusStatus("自动对焦中",1600);await applyFocusConstraints(lastFocus.x,lastFocus.y,true);await sleep(650);const v=$("cam"),c=$("canvas");const vw=v.videoWidth||1920,vh=v.videoHeight||1080;const z=nativeZoom?1:Math.max(currentZoom,1);const sw=Math.round(vw/z),sh=Math.round(vh/z),sx=Math.round((vw-sw)/2),sy=Math.round((vh-sh)/2);c.width=sw;c.height=sh;const ctx=c.getContext("2d");ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";try{ctx.filter="contrast(1.06) saturate(1.05)"}catch(e){}ctx.drawImage(v,sx,sy,sw,sh,0,0,sw,sh);currentThumb=makeThumb(c,c.width,c.height);photoSeed=currentThumb.slice(0,2000);setPreview(c.toDataURL("image/jpeg",0.92));stream.getTracks().forEach(t=>t.stop());stream=null;return true}
 $("albumPhoto").addEventListener("change",e=>handleFile(e.target.files[0]));
 $("cameraPhoto").addEventListener("change",e=>handleFile(e.target.files[0]));
 $("nav-album").addEventListener("click",()=>{show("capture");$("albumPhoto").click()});
@@ -137,11 +110,13 @@ function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i)
 function rng(seed){let a=seed||1;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function ballsHTML(r){let h='<div class="balls">'+r.numbers.map(n=>'<span class="ball">'+n+'</span>').join("");if(r.special)h+='<span class="plus">+</span><span class="ball special" title="特别号码">'+r.special+'</span>';return h+"</div>"}
 function esc(s){return String(s||"").replace(/</g,"&lt;")}
-async function shutter(){if(stream){capturePhoto();generate()}else if(currentThumb){generate()}else{await openCamera()}}
+async function shutter(){if(stream){await capturePhoto();generate()}else if(currentThumb){generate()}else{await openCamera()}}
 function generate(){const text=$("dream").value.trim();const mode=document.querySelector('input[name="mode"]:checked').value;const lower=text.toLowerCase();const picked=[],matched=[];Object.keys(DICT).sort((a,b)=>b.length-a.length).forEach(k=>{if(lower.includes(k)&&!picked.includes(DICT[k])){picked.push(DICT[k]);matched.push({symbol:k,number:DICT[k]})}});const rand=rng(hash(text+"|"+photoSeed+"|"+Date.now()));while(picked.length<6){const n=1+Math.floor(rand()*49);if(!picked.includes(n))picked.push(n)}const numbers=picked.slice(0,6).sort((a,b)=>a-b);let special=null;if(mode==="1+6D"){do{special=1+Math.floor(rand()*49)}while(numbers.includes(special))}const rec={numbers,special,mode,text,matched,thumb:currentThumb||"",zoom:currentZoom,at:new Date().toISOString()};$("result-meta").textContent=mode+(text?" · "+text:"");$("result-thumb").innerHTML=rec.thumb?'<img class="result-thumb" src="'+rec.thumb+'" alt="150x150 thumbnail">':"";$("result-balls").innerHTML=ballsHTML(rec);$("matched-list").innerHTML=matched.length?matched.map(m=>'<li><span>'+esc(m.symbol)+'</span><b>'+m.number+'</b></li>').join(""):'<li><span>无配对符号（按照片/关键字生成）</span><b>—</b></li>';let hist=JSON.parse(localStorage.getItem("totoHintHistory")||"[]");hist.unshift(rec);hist=hist.slice(0,50);try{localStorage.setItem("totoHintHistory",JSON.stringify(hist))}catch(e){hist=hist.slice(0,20);try{localStorage.setItem("totoHintHistory",JSON.stringify(hist))}catch(e2){rec.thumb="";localStorage.setItem("totoHintHistory",JSON.stringify(hist))}}show("result")}
 $("shutter").addEventListener("click",shutter);
-function renderHistory(){const hist=JSON.parse(localStorage.getItem("totoHintHistory")||"[]");$("history").innerHTML=hist.length?hist.map(r=>'<div class="history-item">'+(r.thumb?'<img class="thumb" src="'+r.thumb+'" alt="thumbnail">':'<div class="thumb thumb-empty">📷</div>')+'<div class="history-body">'+ballsHTML(r)+'<div class="small">'+new Date(r.at).toLocaleString()+' · '+r.mode+(r.text?' · '+esc(r.text):"")+'</div></div></div>').join(""):'<p class="hint">暂无记录。</p>'}
-$("clear").addEventListener("click",()=>{localStorage.removeItem("totoHintHistory");renderHistory()});
+function getHistory(){try{return JSON.parse(localStorage.getItem("totoHintHistory")||"[]")}catch(e){return[]}}
+function renderHistory(){const hist=getHistory();$("history").innerHTML=hist.length?hist.map((r,i)=>'<div class="history-item">'+(r.thumb?'<img class="thumb" src="'+r.thumb+'" alt="thumbnail">':'<div class="thumb thumb-empty">📷</div>')+'<div class="history-body">'+ballsHTML(r)+'<div class="small">'+new Date(r.at).toLocaleString()+' · '+r.mode+(r.text?' · '+esc(r.text):"")+'</div></div><button type="button" class="delete-one" data-delete-index="'+i+'" aria-label="删除此记录">删除</button></div>').join(""):'<p class="hint">暂无记录。</p>'}
+$("history").addEventListener("click",e=>{const btn=e.target.closest("[data-delete-index]");if(!btn)return;const i=parseInt(btn.dataset.deleteIndex,10);if(!confirm("确定删除这条历史记录吗？"))return;const hist=getHistory();hist.splice(i,1);localStorage.setItem("totoHintHistory",JSON.stringify(hist));renderHistory()});
+$("clear").addEventListener("click",()=>{if(!getHistory().length){alert("暂无历史记录。");return}if(!confirm("确定清除全部历史记录吗？此操作无法撤销。"))return;localStorage.removeItem("totoHintHistory");renderHistory()});
 renderHistory();
 </script>
 </body>
