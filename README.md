@@ -16,3 +16,4 @@ Note: include Open Graph meta tags in the page `<head>` so shared links show a r
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://josephbeh-my.github.io/toto-hint/">
 ```
+Live: https://josephbeh-my.github.io/toto-hint/
