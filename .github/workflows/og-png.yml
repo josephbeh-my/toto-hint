@@ -15,11 +15,13 @@ jobs:
           rsvg-convert -w 1200 -h 630 og.svg -o og.png
           rsvg-convert -w 512 -h 512 favicon.svg -o favicon.png
           convert favicon.png -define icon:auto-resize=64,48,32,16 favicon.ico
+          grep -q 'rel="icon"' index.html || sed -i 's#</title>#</title>\n<link rel="icon" href="favicon.ico" sizes="any">\n<link rel="icon" type="image/png" sizes="512x512" href="favicon.png">\n<link rel="apple-touch-icon" href="favicon.png">#' index.html
           ls -l og.png favicon.png favicon.ico
+          grep -E 'og:image|twitter:image|rel="icon"|apple-touch-icon' index.html
       - name: Commit generated images
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add og.png favicon.png favicon.ico
+          git add og.png favicon.png favicon.ico index.html
           git diff --cached --quiet || git commit -m "Add OG PNG and favicon images"
           git push
