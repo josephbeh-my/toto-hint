@@ -10,24 +10,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fix ballsHTML orphan and check syntax
+      - name: Diagnose runtime
         run: |
-          python3 - <<'PY'
-          import re
-          s=open('index.html').read()
-          orig=s
-          s,n=re.subn(r";if\(r\.special\)h\+=.<span class=.plus.>.*?</span>.;return h\+.</div>.\}",'',s)
-          print('replacements',n)
-          open('index.html','w').write(s)
-          m=re.search(r'<script>(.*)</script>',s,re.S)
-          open('/tmp/app.js','w').write(m.group(1))
-          PY
-          node --check /tmp/app.js
-          echo SYNTAX_OK
-      - name: Commit fix
-        run: |
-          git config user.name github-actions
-          git config user.email github-actions@github.com
-          git add index.html
-          git diff --cached --quiet || git commit -m 'Fix ballsHTML orphan syntax'
-          git push
+          npm init -y >/dev/null 2>&1; npm i jsdom --silent
+          node - <<'JS'
+          const fs=require('fs');const {JSDOM}=require('jsdom');
+          const html=fs.readFileSync('index.html','utf8');
+          const dom=new JSDOM(html,{url:'https://example.com/',runScripts:'dangerously',pretendToBeVisual:true});
+          dom.window.addEventListener('error',e=>console.log('WINDOW_ERROR',e.message,e.error&&e.error.stack));
+          setTimeout(()=>{try{const d=dom.window.document;d.getElementById('dream').value='上班 棋盘 写信 21 22 23 24 25 26';console.log('clicking shutter');d.getElementById('shutter').click();console.log('result hidden',d.getElementById('screen-result').classList.contains('hidden'));console.log('balls',d.getElementById('result-balls').textContent);console.log('desc',d.getElementById('result-desc').textContent);console.log('pairs',d.getElementById('result-pairs').textContent);d.getElementById('nav-history').click();console.log('history hidden',d.getElementById('screen-history').classList.contains('hidden'));console.log('history text',d.getElementById('history-list').textContent.slice(0,300));}catch(e){console.log('TEST_ERROR',e.stack)}},500);
+          JS
