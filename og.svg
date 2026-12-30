@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#b3001b"/><circle cx="220" cy="420" r="85" fill="#fff"/><circle cx="420" cy="420" r="85" fill="#ffd400"/><circle cx="620" cy="420" r="85" fill="#fff"/><circle cx="820" cy="420" r="85" fill="#ffd400"/><circle cx="1020" cy="420" r="85" fill="#fff" stroke="#ffd400" stroke-width="10"/><text x="600" y="170" font-family="Arial,sans-serif" font-size="80" font-weight="700" fill="#fff" text-anchor="middle">TOTO Hint 图解选字</text><text x="600" y="255" font-family="Arial,sans-serif" font-size="44" fill="#ffe9ec" text-anchor="middle">Record your numbers</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#b3001b"/>
+<text x="600" y="130" font-family="Arial, sans-serif" font-size="84" font-weight="700" fill="#ffffff" text-anchor="middle">TOTO Hint</text>
+<text x="600" y="235" font-family="Noto Sans CJK SC, sans-serif" font-size="76" font-weight="700" letter-spacing="12" fill="#ffffff" text-anchor="middle">图解选字</text>
+<text x="600" y="315" font-family="Arial, sans-serif" font-size="42" fill="#ffe9ec" text-anchor="middle">Record your numbers</text>
+<circle cx="320" cy="475" r="72" fill="#ffffff"/><circle cx="500" cy="475" r="72" fill="#ffd400"/><circle cx="680" cy="475" r="72" fill="#ffffff"/><circle cx="860" cy="475" r="72" fill="#ffffff" stroke="#ffd400" stroke-width="10"/>
+</svg>
