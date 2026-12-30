@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TOTO Hint 图解选字</title>
+<meta name="description" content="Record your numbers">
+<meta property="og:title" content="TOTO Hint 图解选字">
+<meta property="og:description" content="Record your numbers">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://josephbeh-my.github.io/toto-hint/">
+<meta property="og:image" content="https://josephbeh-my.github.io/toto-hint/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TOTO Hint 图解选字">
+<meta name="twitter:description" content="Record your numbers">
+<meta name="twitter:image" content="https://josephbeh-my.github.io/toto-hint/og.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#fff5f6;color:#231f20}
+header{background:#b3001b;color:#fff;padding:28px 18px;text-align:center}h1{margin:0;font-size:34px}header p{margin:8px 0 0;opacity:.92}
+main{max-width:760px;margin:0 auto;padding:18px}.card{background:#fff;border:1px solid #f0c9ce;border-radius:16px;padding:18px;margin:16px 0;box-shadow:0 4px 18px rgba(179,0,27,.08)}
+label{font-weight:700;display:block;margin:12px 0 6px}textarea{width:100%;min-height:88px;padding:12px;border:1px solid #d9a3aa;border-radius:10px;font:inherit}
+button{background:#b3001b;color:#fff;border:0;border-radius:999px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}button.secondary{background:#fff;color:#b3001b;border:2px solid #b3001b}
+input[type=file]{margin:8px 0}img#preview,video#cam{max-width:100%;border-radius:12px;display:none;margin-top:10px}
+.toggle{display:flex;gap:10px}.toggle label{flex:1;text-align:center;border:2px solid #b3001b;border-radius:999px;padding:10px;cursor:pointer}.toggle input{accent-color:#b3001b}
+.balls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}.ball{width:56px;height:56px;border-radius:50%;background:#d90429;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;border:3px solid #8d000f;box-shadow:inset -6px -8px 0 rgba(0,0,0,.15)}
+.ball.special{background:#fff;color:#d90429;border:3px solid #d90429;box-shadow:inset -6px -8px 0 rgba(217,4,41,.12)}
+.plus{font-size:26px;font-weight:800;color:#b3001b}.hint{color:#6b5559}.history-item{border-top:1px solid #f3d7db;padding:10px 0}.small{font-size:13px;color:#6b5559}
+</style>
+</head>
+<body>
+<header><h1>TOTO Hint 图解选字</h1><p>Record your numbers</p></header>
+<main>
+<section class="card">
+<h2>Photo 图解</h2>
+<p class="hint">Take a photo with your camera or upload a photo, then describe what you see.</p>
+<label for="photo">Camera capture / upload photo</label>
+<input id="photo" type="file" accept="image/*" capture="environment">
+<div><button type="button" id="openCam" class="secondary">Open camera</button><button type="button" id="snap" class="secondary" hidden>Capture photo</button></div>
+<video id="cam" autoplay playsinline></video><canvas id="canvas" hidden></canvas>
+<img id="preview" alt="Selected photo preview">
+<label for="dream">Dream / symbols / keywords 梦境 · 符号 · 关键字</label>
+<textarea id="dream" placeholder="e.g. dragon water money wedding / 龙 水 钱 结婚"></textarea>
+<label>Mode</label>
+<div class="toggle" role="radiogroup" aria-label="Mode">
+<label><input type="radio" name="mode" value="6D" checked> 6D</label>
+<label><input type="radio" name="mode" value="1+6D"> 1+6D</label>
+</div>
+<button type="button" id="generate">Generate numbers 生成号码</button>
+<div id="result" aria-live="polite"></div>
+</section>
+<section class="card">
+<h2>History 记录</h2>
+<p class="hint">Your generated numbers are recorded in this browser (localStorage).</p>
+<div id="history"></div>
+<button type="button" id="clear" class="secondary">Clear history</button>
+</section>
+<p class="small">For entertainment only. Numbers are generated from your keywords and photo; they do not predict results.</p>
+</main>
+<script>
+const DICT={dragon:8,water:22,money:28,gold:18,wedding:33,baby:6,snake:7,fish:14,bird:11,flower:19,moon:15,sun:1,star:9,fire:3,rain:23,sea:24,river:25,mountain:26,tree:12,house:30,car:31,dog:17,cat:16,horse:21,tiger:5,lion:4,elephant:27,butterfly:13,egg:10,rice:20,book:34,key:35,door:36,bridge:37,boat:38,plane:39,train:40,phone:41,clock:42,ring:43,pearl:44,diamond:45,lucky:49,red:2,white:46,black:47,blue:48,"龙":8,"水":22,"钱":28,"金":18,"结婚":33,"婚":33,"婴儿":6,"蛇":7,"鱼":14,"鸟":11,"花":19,"月":15,"太阳":1,"星":9,"火":3,"雨":23,"海":24,"河":25,"山":26,"树":12,"屋":30,"房":30,"车":31,"狗":17,"猫":16,"马":21,"虎":5,"狮":4,"象":27,"蝴蝶":13,"蛋":10,"饭":20,"书":34,"钥匙":35,"门":36,"桥":37,"船":38,"飞机":39,"火车":40,"电话":41,"钟":42,"戒指":43,"珍珠":44,"钻石":45,"幸运":49,"红":2,"白":46,"黑":47,"蓝":48};
+let photoSeed="",stream=null;
+const $=id=>document.getElementById(id);
+$("photo").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;photoSeed=f.name+f.size+f.lastModified;const r=new FileReader();r.onload=()=>{const img=$("preview");img.src=r.result;img.style.display="block"};r.readAsDataURL(f)});
+$("openCam").addEventListener("click",async()=>{try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false});const v=$("cam");v.srcObject=stream;v.style.display="block";$("snap").hidden=false}catch(err){alert("Camera not available: "+err.message+" Please use upload instead.")}});
+$("snap").addEventListener("click",()=>{const v=$("cam"),c=$("canvas");c.width=v.videoWidth||640;c.height=v.videoHeight||480;c.getContext("2d").drawImage(v,0,0,c.width,c.height);const url=c.toDataURL("image/png");photoSeed=url.slice(0,2000);const img=$("preview");img.src=url;img.style.display="block";if(stream)stream.getTracks().forEach(t=>t.stop());v.style.display="none";$("snap").hidden=true});
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){let a=seed||1;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function generate(){
+ const text=$("dream").value.trim();const mode=document.querySelector('input[name="mode"]:checked').value;
+ const lower=text.toLowerCase();const picked=[];const matched=[];
+ Object.keys(DICT).sort((a,b)=>b.length-a.length).forEach(k=>{if(lower.includes(k)&&!picked.includes(DICT[k])){picked.push(DICT[k]);matched.push(k+"→"+DICT[k])}});
+ const rand=rng(hash(text+"|"+photoSeed+"|"+Date.now()));
+ while(picked.length<6){const n=1+Math.floor(rand()*49);if(!picked.includes(n))picked.push(n)}
+ const numbers=picked.slice(0,6).sort((a,b)=>a-b);let special=null;
+ if(mode==="1+6D"){do{special=1+Math.floor(rand()*49)}while(numbers.includes(special))}
+ render($("result"),{numbers,special,mode,text,matched,at:new Date().toISOString()},true);
+ const rec={numbers,special,mode,text,matched,at:new Date().toISOString()};
+ const hist=JSON.parse(localStorage.getItem("totoHintHistory")||"[]");hist.unshift(rec);localStorage.setItem("totoHintHistory",JSON.stringify(hist.slice(0,100)));renderHistory();
+}
+function ballsHTML(r){let h='<div class="balls">'+r.numbers.map(n=>'<span class="ball">'+n+'</span>').join("");if(r.special)h+='<span class="plus">+</span><span class="ball special" title="Special ball">'+r.special+'</span>';return h+"</div>"}
+function render(el,r,main){el.innerHTML=(main?'<h3>Your numbers</h3>':"")+ballsHTML(r)+'<p class="small">'+r.mode+(r.text?' · '+r.text.replace(/</g,"&lt;"):"")+(r.matched&&r.matched.length?' · '+r.matched.join(", "):"")+'</p>'}
+function renderHistory(){const hist=JSON.parse(localStorage.getItem("totoHintHistory")||"[]");$("history").innerHTML=hist.length?hist.map(r=>'<div class="history-item">'+ballsHTML(r)+'<div class="small">'+new Date(r.at).toLocaleString()+' · '+r.mode+(r.text?' · '+r.text.replace(/</g,"&lt;"):"")+'</div></div>').join(""): '<p class="hint">No records yet.</p>'}
+$("generate").addEventListener("click",generate);
+$("clear").addEventListener("click",()=>{localStorage.removeItem("totoHintHistory");renderHistory()});
+renderHistory();
+</script>
+</body>
+</html>
