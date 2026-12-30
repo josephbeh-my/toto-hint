@@ -1,0 +1,45 @@
+name: OG new and Zhong button
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/og-new.yml','108124_1_hokj.png']
+permissions:
+  contents: write
+jobs:
+  og:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace og image and center button
+        run: |
+          pip install -q pillow
+          python3 - <<'PY'
+          from PIL import Image
+          import re
+          im=Image.open('108124_1_hokj.png').convert('RGB')
+          print('source',im.size)
+          target=1200/630; ratio=im.width/im.height
+          if ratio>target:
+              w=int(im.height*target); x=(im.width-w)//2; im=im.crop((x,0,x+w,im.height))
+          else:
+              h=int(im.width/target); y=(im.height-h)//2; im=im.crop((0,y,im.width,y+h))
+          im=im.resize((1200,630),Image.LANCZOS)
+          im.save('og.png'); im.save('og.webp',quality=92)
+          s=open('index.html').read()
+          s=re.sub(r'(og\.png)(\?v=[^"\']*)?',r'\1?v=20261230b',s)
+          s=s.replace('拍摄 · 生成号码','生成号码')
+          if 'class="zhong"' not in s:
+              s=re.sub(r'(<button id="shutter"[^>]*>)(</button>)',r'\1<span class="zhong">中</span>\2',s,count=1)
+          css='#shutter{display:flex;align-items:center;justify-content:center;background:#ffffff;border:4px solid #d71920;color:#d71920;box-shadow:0 4px 14px rgba(215,25,32,.28)}#shutter .zhong{font-size:34px;font-weight:900;line-height:1;display:block;text-align:center}.shutter-label{text-align:center;margin-left:auto;margin-right:auto}'
+          if '.zhong{' not in s: s=s.replace('</style>',css+'</style>',1)
+          open('index.html','w').write(s)
+          print('zhong', 'class="zhong"' in s, 'label', '生成号码' in s)
+          PY
+          ls -l og.png og.webp
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add index.html og.png og.webp
+          git diff --cached --quiet || git commit -m 'New OG snippet and Zhong center button'
+          git push
