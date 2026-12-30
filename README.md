@@ -17,3 +17,5 @@ Note: include Open Graph meta tags in the page `<head>` so shared links show a r
 <meta property="og:url" content="https://josephbeh-my.github.io/toto-hint/">
 ```
 Live: https://josephbeh-my.github.io/toto-hint/
+
+Favicon: standardized svg/ico/png 16/32/180/192/512 from supplied design, white background.
