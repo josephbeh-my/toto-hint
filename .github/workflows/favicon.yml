@@ -53,7 +53,7 @@ jobs:
           node - <<'JS'
           const fs=require('fs');const {JSDOM}=require('jsdom');
           const dom=new JSDOM(fs.readFileSync('index.html','utf8'),{url:'https://example.com/',runScripts:'dangerously',pretendToBeVisual:true});
-          setTimeout(()=>{const d=dom.window.document;d.getElementById('dream').value='上班 棋盘 写信 21 22 23 24 25 26';d.getElementById('shutter').click();console.log('RESULT_HIDDEN',d.getElementById('screen-result').classList.contains('hidden'));console.log('BALLS',d.getElementById('result-balls').textContent);console.log('DESC',d.getElementById('result-desc').textContent);console.log('PAIRS',d.getElementById('result-pairs').textContent);d.getElementById('nav-history').click();console.log('HISTORY_HIDDEN',d.getElementById('screen-history').classList.contains('hidden'));console.log('HISTORY',d.getElementById('history-list').textContent.slice(0,400));},600);
+          setTimeout(()=>{const d=dom.window.document;d.getElementById('dream').value='上班 棋盘 写信 21 22 23 24 25 26';d.getElementById('shutter').click();console.log('RESULT_HIDDEN',d.getElementById('screen-result').classList.contains('hidden'));console.log('BALLS',d.getElementById('result-balls').textContent);console.log('DESC',d.getElementById('result-desc').textContent);console.log('PAIRS',d.getElementById('result-pairs').textContent);d.getElementById('nav-history').click();console.log('HISTORY_HIDDEN',d.getElementById('screen-history').classList.contains('hidden'));console.log('HISTORY',d.getElementById('historyList').textContent.slice(0,400));},600);
           JS
       - name: Commit icons
         run: |
