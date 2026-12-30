@@ -9,14 +9,14 @@
 <meta property="og:description" content="Record your numbers">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://josephbeh-my.github.io/toto-hint/">
-<meta property="og:image" content="https://josephbeh-my.github.io/toto-hint/og.png">
+<meta property="og:image" content="https://josephbeh-my.github.io/toto-hint/og.png?v=20261230b">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="TOTO Hint 图解选字">
 <meta name="twitter:description" content="Record your numbers">
-<meta name="twitter:image" content="https://josephbeh-my.github.io/toto-hint/og.png">
+<meta name="twitter:image" content="https://josephbeh-my.github.io/toto-hint/og.png?v=20261230b">
 <style>
 *{box-sizing:border-box}html,body{margin:0;padding:0;height:100%;overflow:hidden}body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,Roboto,Arial,sans-serif;background:#2b0a0e;color:#231f20}
 .app{max-width:480px;width:100%;margin:0 auto;height:100dvh;background:#fff8f8;display:flex;flex-direction:column;position:relative;overflow:hidden;box-shadow:0 0 40px rgba(0,0,0,.45)}
@@ -49,7 +49,7 @@ h2.title{text-align:center;font-size:26px;margin:6px 0 4px}.balls{display:flex;f
 footer{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;height:52px;background:#fff;border-top:1px solid #f0ccd1;display:flex;padding:3px 8px calc(3px + env(safe-area-inset-bottom));z-index:10}
 footer button{flex:1;min-width:0;background:none;border:0;font:inherit;cursor:pointer;color:#7a5b60;padding:2px 0;border-radius:10px;line-height:1.1}footer button .nav-icon{display:block;font-size:18px;line-height:1.1}footer button span{font-size:11px;font-weight:700}footer button.active{color:#d90429}
 @media(hover:hover){footer button:hover,.zoom-controls button:hover{background:rgba(217,4,41,.08)}}
-</style>
+#shutter{display:flex;align-items:center;justify-content:center;background:#ffffff;border:4px solid #d71920;color:#d71920;box-shadow:0 4px 14px rgba(215,25,32,.28)}#shutter .zhong{font-size:34px;font-weight:900;line-height:1;display:block;text-align:center}.shutter-label{text-align:center;margin-left:auto;margin-right:auto}</style>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
@@ -75,7 +75,7 @@ footer button{flex:1;min-width:0;background:none;border:0;font:inherit;cursor:po
 </div>
 <label class="field" for="dream">梦境 / 符号 / 关键字</label>
 <textarea id="dream" placeholder="例如：福 龙 水 钱 结婚 / dragon water money wedding"></textarea>
-<div class="shutter-wrap"><button class="shutter" id="shutter" aria-label="拍摄并生成号码"></button><div class="shutter-label">拍摄 · 生成号码</div></div>
+<div class="shutter-wrap"><button class="shutter" id="shutter" aria-label="拍摄并生成号码"></button><div class="shutter-label">生成号码</div></div>
 <p class="hint" id="capture-hint">点按画面对焦，底部选择 0.6× / 1× / 2× 变焦；再点快门生成号码。</p>
 <input id="albumPhoto" type="file" accept="image/*" hidden>
 <input id="cameraPhoto" type="file" accept="image/*" capture="environment" hidden>
